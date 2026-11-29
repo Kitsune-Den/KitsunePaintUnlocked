@@ -194,6 +194,18 @@ The only requirement is that both PaintUnlocked and the included OcbCustomTextur
 
 ---
 
+## "The game crashes a second or two after I spawn" (with paint packs)
+
+Look in your client log just before the crash. If you see `The file 'none' is corrupted!` and, a little earlier, while paints were loading (between `[PaintUnlocked] GetFreePaintID seeded` and `Loaded (local): painting`), lines like `The referenced script on this Behaviour (Game Object 'farmTruckEmptyPrefab') is missing!` naming vanilla objects, a paint pack with broken bundles is the cause.
+
+Some paint packs were built with a tool that left a broken table inside each `Atlas_XXX.unity3d`: Kitsune Washitsu up to 0.7.7, and packs made with the KitsunePaint web tool or its DIY kit since April 2026. Loading such a bundle makes the game read past the end of that table and damage random game objects, and the game crashes later when it uses one of them. It doesn't happen every time, so a relaunch often works.
+
+**Fix:** update to PaintUnlocked **1.6.2 or later** (V3.x download). Its OcbCustomTextures checks every paint bundle before loading it and loads a repaired copy from memory when the table is broken. The log then says `Loading a repaired copy from memory` once per bundle. Nothing on disk changes and paints keep their ids. Rebuilding the pack with a fixed tool, or updating Kitsune Washitsu to 0.7.8 or later, removes the warning.
+
+The crash happens in each player's own game, so every player needs 1.6.2. Update the server too, so the versions match.
+
+---
+
 ## "My Custom Avatars thumbnails turned yellow"
 
 With Custom Avatars (by Alter) and OcbCustomTextures both installed, the small avatar pictures in the Custom Avatars list can turn into flat yellow squares once a world starts. Both mods keep working, and only those pictures are affected.

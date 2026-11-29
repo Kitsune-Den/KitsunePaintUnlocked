@@ -1,0 +1,6 @@
+PaintUnlocked 1.6.2: Nexus file changelog (paste into the version's changelog box)
+
+- Fixes a crash a second or two after spawning with some paint packs. Kitsune Washitsu up to 0.7.7 and packs made with the KitsunePaint web tool or DIY kit since April 2026 have a broken table inside their paint bundles, and loading them could damage game objects. The included OcbCustomTextures now checks every paint bundle and loads a repaired copy from memory when it is broken. Nothing on disk changes and paint ids stay the same.
+- OcbCustomTextures fork is now 0.8.1.10602 (0.8.0.10602 for V2.6). PaintUnlocked.dll is unchanged from 1.6.1.
+- The repair is in the V3.x download. The V2.6 download only moves its version number.
+- The crash happens in each player's own game, so every player needs 1.6.2. Update the server too, so the versions match.
