@@ -73,7 +73,7 @@ public static class PaintIdSyncManager
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to build paint ID mapping: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] Failed to build paint ID mapping: {ex.Message}");
             _mappingReady = false;
         }
 
@@ -103,7 +103,7 @@ public static class PaintIdSyncManager
         if (dropped.Count == 0) return;
 
         var sample = string.Join(", ", dropped.GetRange(0, Math.Min(5, dropped.Count)).ToArray());
-        Log.Error($"[PaintUnlocked] Too many custom paints ({stage}): a painted block can store paint IDs up to " +
+        KLog.Error($"[PaintUnlocked] Too many custom paints ({stage}): a painted block can store paint IDs up to " +
                   $"{PaintIdLimits.MaxPaintId}, which leaves room for {PaintIdLimits.CustomCapacity} custom paints. " +
                   $"Skipped {dropped.Count} paint(s) past that limit; they won't be in the paint menu. " +
                   $"Remove a paint pack to make room. Skipped: {sample}{(dropped.Count > 5 ? ", ..." : "")}");
@@ -248,7 +248,7 @@ public static class PaintIdSyncManager
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] TryReconcilePersistent failed: {ex.Message}\n{ex.StackTrace}");
+            KLog.Error($"[PaintUnlocked] TryReconcilePersistent failed: {ex.Message}\n{ex.StackTrace}");
         }
     }
 
@@ -329,7 +329,7 @@ public static class PaintIdSyncManager
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to send paint mapping: {ex.Message}\n{ex.StackTrace}");
+            KLog.Error($"[PaintUnlocked] Failed to send paint mapping: {ex.Message}\n{ex.StackTrace}");
         }
     }
 
@@ -363,7 +363,7 @@ public static class PaintIdSyncManager
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to apply server mapping: {ex.Message}\n{ex.StackTrace}");
+            KLog.Error($"[PaintUnlocked] Failed to apply server mapping: {ex.Message}\n{ex.StackTrace}");
         }
     }
 
@@ -377,7 +377,7 @@ public static class PaintIdSyncManager
         var list = BlockTextureData.list;
         if (list == null)
         {
-            Log.Error("[PaintUnlocked] BlockTextureData.list is null during remap");
+            KLog.Error("[PaintUnlocked] BlockTextureData.list is null during remap");
             return;
         }
 

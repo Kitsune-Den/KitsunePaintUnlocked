@@ -49,7 +49,7 @@ public static class SignDataResponseLengthPatch
     static SignDataResponseLengthPatch()
     {
         // By name: the type doesn't exist on V2.6, and a typeof() would fail to load there.
-        _fData = HarmonyLib.AccessTools.TypeByName("NetPackageSignDataResponse")?.GetField("data",
+        _fData = TypeLookup.ByName("NetPackageSignDataResponse")?.GetField("data",
             BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
         _reflectionValid = _fData != null;
 

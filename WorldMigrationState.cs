@@ -125,7 +125,7 @@ public static class WorldMigrationState
         }
         catch (System.Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to check migration sentinel: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] Failed to check migration sentinel: {ex.Message}");
             _needsMigration = false; // Fail safe: assume already migrated
         }
 
@@ -192,7 +192,7 @@ public static class WorldMigrationState
         }
         catch (System.Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to write migration sentinel: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] Failed to write migration sentinel: {ex.Message}");
         }
     }
 
@@ -272,7 +272,7 @@ public static class WorldMigrationState
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[PaintUnlocked] Failed to append to migration journal: {ex.Message}");
+                KLog.Error($"[PaintUnlocked] Failed to append to migration journal: {ex.Message}");
             }
         }
     }
@@ -296,7 +296,7 @@ public static class WorldMigrationState
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[PaintUnlocked] Failed to read migration journal {journalPath}: {ex.Message}");
+                KLog.Error($"[PaintUnlocked] Failed to read migration journal {journalPath}: {ex.Message}");
             }
         }
     }

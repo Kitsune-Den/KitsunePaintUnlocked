@@ -50,7 +50,7 @@ public class PaintUnlockedMod : IModApi
         // stream. PaintUnlocked's large NetPackageDecoUpdate payloads (500KB+ per
         // prefab) make the buffer far more likely to already be near full when a
         // sign-data batch needs to go out too. See SignDataResponseLengthPatch.
-        var signDataType = AccessTools.TypeByName("NetPackageSignDataResponse");   // absent on V2.6
+        var signDataType = TypeLookup.ByName("NetPackageSignDataResponse");   // absent on V2.6
         // Plain reflection: AccessTools.Method logs its own warning when the method is absent (3.3+).
         var signDataLength = signDataType?.GetMethod("GetLength",
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
@@ -483,7 +483,7 @@ public static class PaintIndexWidenerPatch
         }
         catch (System.Exception ex)
         {
-            Log.Error($"[PaintUnlocked] ProcessPackagePrefix failed: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] ProcessPackagePrefix failed: {ex.Message}");
             return true;
         }
     }

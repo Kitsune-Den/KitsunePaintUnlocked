@@ -67,7 +67,7 @@ public static class PaintIdPersistence
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to read persistent paint map {path}: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] Failed to read persistent paint map {path}: {ex.Message}");
         }
         return map;
     }
@@ -111,7 +111,7 @@ public static class PaintIdPersistence
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] Failed to write persistent paint map {path}: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] Failed to write persistent paint map {path}: {ex.Message}");
         }
     }
 }

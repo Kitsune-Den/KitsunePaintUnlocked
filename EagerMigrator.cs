@@ -122,8 +122,8 @@ public static class EagerMigrator
         catch (Exception ex)
         {
             _rfm = null;
-            Log.Error($"[PaintUnlocked] EagerMigrator: top-level crash, sentinel NOT written: {ex.Message}");
-            Log.Exception(ex);
+            KLog.Error($"[PaintUnlocked] EagerMigrator: top-level crash, sentinel NOT written: {ex.Message}");
+            KLog.Exception(ex);
         }
     }
 
@@ -142,7 +142,7 @@ public static class EagerMigrator
         }
         catch (Exception ex)
         {
-            Log.Error($"[PaintUnlocked] EagerMigrator: GetAllChunkKeys failed: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] EagerMigrator: GetAllChunkKeys failed: {ex.Message}");
             return;
         }
 
@@ -207,8 +207,8 @@ public static class EagerMigrator
         catch (Exception ex)
         {
             _rfm = null;
-            Log.Error($"[PaintUnlocked] EagerMigrator: crashed after {_next} chunks, sentinel NOT written (converted chunks are journaled, the next load resumes): {ex.Message}");
-            Log.Exception(ex);
+            KLog.Error($"[PaintUnlocked] EagerMigrator: crashed after {_next} chunks, sentinel NOT written (converted chunks are journaled, the next load resumes): {ex.Message}");
+            KLog.Exception(ex);
         }
     }
 

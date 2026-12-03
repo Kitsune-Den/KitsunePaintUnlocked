@@ -75,7 +75,7 @@ public static class OcbPaintLimitPatch
 
             if (_nextId >= 65535)
             {
-                Log.Error("[PaintUnlocked] Paint ID space exhausted (65535 slots).");
+                KLog.Error("[PaintUnlocked] Paint ID space exhausted (65535 slots).");
                 __result = -1;
                 return false;
             }
