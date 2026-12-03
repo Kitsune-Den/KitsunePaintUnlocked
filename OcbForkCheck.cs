@@ -76,49 +76,49 @@ public static class OcbForkCheck
                 return true;
             }
 
-            Log.Error("[PaintUnlocked] ================================================");
+            KLog.Error("[PaintUnlocked] ================================================");
             if (!boundIsFork)
             {
-                Log.Error("[PaintUnlocked] NON-FORKED OcbCustomTextures DETECTED");
-                Log.Error("[PaintUnlocked]");
-                Log.Error("[PaintUnlocked] You're using a non-forked OcbCustomTextures. PaintUnlocked");
-                Log.Error("[PaintUnlocked] needs the OCB fork that ships in its own zip; the stock");
-                Log.Error("[PaintUnlocked] one crashes painting.xml with 'Index was outside the");
-                Log.Error("[PaintUnlocked] bounds of the array' as soon as custom paints load.");
-                Log.Error("[PaintUnlocked]");
-                Log.Error($"[PaintUnlocked] Stock OCB in use: {Describe(bound)}");
+                KLog.Error("[PaintUnlocked] NON-FORKED OcbCustomTextures DETECTED");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error("[PaintUnlocked] You're using a non-forked OcbCustomTextures. PaintUnlocked");
+                KLog.Error("[PaintUnlocked] needs the OCB fork that ships in its own zip; the stock");
+                KLog.Error("[PaintUnlocked] one crashes painting.xml with 'Index was outside the");
+                KLog.Error("[PaintUnlocked] bounds of the array' as soon as custom paints load.");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error($"[PaintUnlocked] Stock OCB in use: {Describe(bound)}");
             }
             else
             {
-                Log.Error("[PaintUnlocked] MORE THAN ONE OcbCustomTextures INSTALLED");
-                Log.Error("[PaintUnlocked]");
-                Log.Error("[PaintUnlocked] Every loaded copy registers the same custom paints, so");
-                Log.Error("[PaintUnlocked] painting.xml can fail (e.g. 'No more free Paint IDs')");
-                Log.Error("[PaintUnlocked] until only the fork is left.");
-                Log.Error("[PaintUnlocked]");
-                Log.Error($"[PaintUnlocked] Fork in use: {Describe(bound)}");
+                KLog.Error("[PaintUnlocked] MORE THAN ONE OcbCustomTextures INSTALLED");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error("[PaintUnlocked] Every loaded copy registers the same custom paints, so");
+                KLog.Error("[PaintUnlocked] painting.xml can fail (e.g. 'No more free Paint IDs')");
+                KLog.Error("[PaintUnlocked] until only the fork is left.");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error($"[PaintUnlocked] Fork in use: {Describe(bound)}");
             }
 
             foreach (var asm in copies)
                 if (asm != bound)
-                    Log.Error($"[PaintUnlocked] Also loaded ({(IsFork(asm) ? "fork" : "stock")}): {Describe(asm)}");
+                    KLog.Error($"[PaintUnlocked] Also loaded ({(IsFork(asm) ? "fork" : "stock")}): {Describe(asm)}");
             foreach (var path in ignored)
-                Log.Error($"[PaintUnlocked] Ignored by the game (same mod name, loaded later): {path}");
+                KLog.Error($"[PaintUnlocked] Ignored by the game (same mod name, loaded later): {path}");
 
-            Log.Error("[PaintUnlocked]");
-            Log.Error("[PaintUnlocked] Another mod probably bundles its own copy of OCB. Search");
-            Log.Error("[PaintUnlocked] your Mods folder for CustomTextures.dll: there must be");
-            Log.Error("[PaintUnlocked] exactly one, inside the OcbCustomTextures folder from the");
-            Log.Error("[PaintUnlocked] PaintUnlocked zip. Delete every other OCB copy; the paints");
-            Log.Error("[PaintUnlocked] from those mods still load through the fork.");
+            KLog.Error("[PaintUnlocked]");
+            KLog.Error("[PaintUnlocked] Another mod probably bundles its own copy of OCB. Search");
+            KLog.Error("[PaintUnlocked] your Mods folder for CustomTextures.dll: there must be");
+            KLog.Error("[PaintUnlocked] exactly one, inside the OcbCustomTextures folder from the");
+            KLog.Error("[PaintUnlocked] PaintUnlocked zip. Delete every other OCB copy; the paints");
+            KLog.Error("[PaintUnlocked] from those mods still load through the fork.");
             if (!boundIsFork)
             {
-                Log.Error("[PaintUnlocked]");
-                Log.Error("[PaintUnlocked] Until then PaintUnlocked leaves stock OCB alone so the");
-                Log.Error("[PaintUnlocked] game still loads, but custom paints stay capped at 255");
-                Log.Error("[PaintUnlocked] and paint ID sync is off.");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error("[PaintUnlocked] Until then PaintUnlocked leaves stock OCB alone so the");
+                KLog.Error("[PaintUnlocked] game still loads, but custom paints stay capped at 255");
+                KLog.Error("[PaintUnlocked] and paint ID sync is off.");
             }
-            Log.Error("[PaintUnlocked] ================================================");
+            KLog.Error("[PaintUnlocked] ================================================");
 
             _done = true; // Verify's list-length check would only repeat this
             return boundIsFork;
@@ -184,20 +184,20 @@ public static class OcbForkCheck
                 return;
             }
 
-            Log.Error("[PaintUnlocked] ================================================");
-            Log.Error("[PaintUnlocked] WRONG OcbCustomTextures DETECTED");
-            Log.Error($"[PaintUnlocked] BlockTextureData.list is only {len} slots ~ the");
-            Log.Error("[PaintUnlocked] PaintUnlocked-compatible OCB fork did not resize it.");
-            Log.Error("[PaintUnlocked] You are most likely running STOCK OcbCustomTextures.");
-            Log.Error("[PaintUnlocked]");
-            Log.Error("[PaintUnlocked] Consequence: custom paints above 255 will not register.");
-            Log.Error("[PaintUnlocked] The texture dropper/eyedropper grabs nothing, and high");
-            Log.Error("[PaintUnlocked] paints will not apply.");
-            Log.Error("[PaintUnlocked]");
-            Log.Error("[PaintUnlocked] Fix: delete the OcbCustomTextures folder from Mods/ and");
-            Log.Error("[PaintUnlocked] replace it with the fork bundled in the PaintUnlocked");
-            Log.Error("[PaintUnlocked] download.");
-            Log.Error("[PaintUnlocked] ================================================");
+            KLog.Error("[PaintUnlocked] ================================================");
+            KLog.Error("[PaintUnlocked] WRONG OcbCustomTextures DETECTED");
+            KLog.Error($"[PaintUnlocked] BlockTextureData.list is only {len} slots ~ the");
+            KLog.Error("[PaintUnlocked] PaintUnlocked-compatible OCB fork did not resize it.");
+            KLog.Error("[PaintUnlocked] You are most likely running STOCK OcbCustomTextures.");
+            KLog.Error("[PaintUnlocked]");
+            KLog.Error("[PaintUnlocked] Consequence: custom paints above 255 will not register.");
+            KLog.Error("[PaintUnlocked] The texture dropper/eyedropper grabs nothing, and high");
+            KLog.Error("[PaintUnlocked] paints will not apply.");
+            KLog.Error("[PaintUnlocked]");
+            KLog.Error("[PaintUnlocked] Fix: delete the OcbCustomTextures folder from Mods/ and");
+            KLog.Error("[PaintUnlocked] replace it with the fork bundled in the PaintUnlocked");
+            KLog.Error("[PaintUnlocked] download.");
+            KLog.Error("[PaintUnlocked] ================================================");
         }
         catch (System.Exception ex)
         {
@@ -245,54 +245,54 @@ public static class OcbForkCheck
             string chain = DescribeChain(ex);
             bool preV3Localization = MentionsPreV3Localization(chain);
 
-            Log.Error("[PaintUnlocked] ================================================");
-            Log.Error("[PaintUnlocked] INCOMPATIBLE OcbCustomTextures ~ paint sync disabled");
-            Log.Error("[PaintUnlocked]");
+            KLog.Error("[PaintUnlocked] ================================================");
+            KLog.Error("[PaintUnlocked] INCOMPATIBLE OcbCustomTextures ~ paint sync disabled");
+            KLog.Error("[PaintUnlocked]");
 
             if (ocbAssembly == null)
             {
-                Log.Error("[PaintUnlocked] CustomTextures.dll is not loaded. PaintUnlocked");
-                Log.Error("[PaintUnlocked] requires the PaintUnlocked-compatible");
-                Log.Error("[PaintUnlocked] OcbCustomTextures fork bundled in its release.");
+                KLog.Error("[PaintUnlocked] CustomTextures.dll is not loaded. PaintUnlocked");
+                KLog.Error("[PaintUnlocked] requires the PaintUnlocked-compatible");
+                KLog.Error("[PaintUnlocked] OcbCustomTextures fork bundled in its release.");
             }
             else
             {
-                Log.Error($"[PaintUnlocked] Loaded from: {where}");
+                KLog.Error($"[PaintUnlocked] Loaded from: {where}");
                 if (!string.IsNullOrEmpty(version))
-                    Log.Error($"[PaintUnlocked] Reported version: {version}");
+                    KLog.Error($"[PaintUnlocked] Reported version: {version}");
             }
 
             if (preV3Localization)
             {
-                Log.Error("[PaintUnlocked]");
-                Log.Error("[PaintUnlocked] That CustomTextures.dll was built for 7 Days to Die");
-                Log.Error("[PaintUnlocked] V2.x. V3.0 replaced Localization.Get(string, bool)");
-                Log.Error("[PaintUnlocked] with Get(string, bool, string), so the old build");
-                Log.Error("[PaintUnlocked] calls a method that no longer exists. It cannot");
-                Log.Error("[PaintUnlocked] register custom paints on this game version, with");
-                Log.Error("[PaintUnlocked] or without PaintUnlocked.");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error("[PaintUnlocked] That CustomTextures.dll was built for 7 Days to Die");
+                KLog.Error("[PaintUnlocked] V2.x. V3.0 replaced Localization.Get(string, bool)");
+                KLog.Error("[PaintUnlocked] with Get(string, bool, string), so the old build");
+                KLog.Error("[PaintUnlocked] calls a method that no longer exists. It cannot");
+                KLog.Error("[PaintUnlocked] register custom paints on this game version, with");
+                KLog.Error("[PaintUnlocked] or without PaintUnlocked.");
             }
             else if (MentionsV3OnlyMember(chain))
             {
-                Log.Error("[PaintUnlocked]");
-                Log.Error("[PaintUnlocked] That CustomTextures.dll was built for 7 Days to Die");
-                Log.Error("[PaintUnlocked] V3.x, and this game is older (V2.6). Use the V2.6");
-                Log.Error("[PaintUnlocked] download of PaintUnlocked, whose OcbCustomTextures");
-                Log.Error("[PaintUnlocked] is built against V2.6.");
+                KLog.Error("[PaintUnlocked]");
+                KLog.Error("[PaintUnlocked] That CustomTextures.dll was built for 7 Days to Die");
+                KLog.Error("[PaintUnlocked] V3.x, and this game is older (V2.6). Use the V2.6");
+                KLog.Error("[PaintUnlocked] download of PaintUnlocked, whose OcbCustomTextures");
+                KLog.Error("[PaintUnlocked] is built against V2.6.");
             }
 
-            Log.Error("[PaintUnlocked]");
-            Log.Error("[PaintUnlocked] Fix: delete the OcbCustomTextures folder from Mods/ and");
-            Log.Error("[PaintUnlocked] replace it with the OcbCustomTextures-X.Y.Z.zip that");
-            Log.Error("[PaintUnlocked] shipped alongside this version of PaintUnlocked. Both");
-            Log.Error("[PaintUnlocked] mods are versioned together and must match.");
-            Log.Error("[PaintUnlocked] Vortex users: install BOTH per-mod zips, not just");
-            Log.Error("[PaintUnlocked] 0_PaintUnlocked-X.Y.Z.zip.");
-            Log.Error("[PaintUnlocked]");
-            Log.Error("[PaintUnlocked] The rest of PaintUnlocked is still active, but custom");
-            Log.Error("[PaintUnlocked] paints above 255 will not work until OCB is updated.");
-            Log.Error($"[PaintUnlocked] Underlying error: {chain}");
-            Log.Error("[PaintUnlocked] ================================================");
+            KLog.Error("[PaintUnlocked]");
+            KLog.Error("[PaintUnlocked] Fix: delete the OcbCustomTextures folder from Mods/ and");
+            KLog.Error("[PaintUnlocked] replace it with the OcbCustomTextures-X.Y.Z.zip that");
+            KLog.Error("[PaintUnlocked] shipped alongside this version of PaintUnlocked. Both");
+            KLog.Error("[PaintUnlocked] mods are versioned together and must match.");
+            KLog.Error("[PaintUnlocked] Vortex users: install BOTH per-mod zips, not just");
+            KLog.Error("[PaintUnlocked] 0_PaintUnlocked-X.Y.Z.zip.");
+            KLog.Error("[PaintUnlocked]");
+            KLog.Error("[PaintUnlocked] The rest of PaintUnlocked is still active, but custom");
+            KLog.Error("[PaintUnlocked] paints above 255 will not work until OCB is updated.");
+            KLog.Error($"[PaintUnlocked] Underlying error: {chain}");
+            KLog.Error("[PaintUnlocked] ================================================");
         }
         catch (System.Exception inner)
         {

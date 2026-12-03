@@ -48,7 +48,7 @@ public static class WorldLifecyclePatch
         }
         catch (System.Exception ex)
         {
-            Log.Error($"[PaintUnlocked] LoadWorldPrefix failed: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] LoadWorldPrefix failed: {ex.Message}");
         }
     }
 
@@ -70,7 +70,7 @@ public static class WorldLifecyclePatch
         }
         catch (System.Exception ex)
         {
-            Log.Error($"[PaintUnlocked] SavePostfix failed: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] SavePostfix failed: {ex.Message}");
         }
     }
 
@@ -89,7 +89,7 @@ public static class WorldLifecyclePatch
         }
         catch (System.Exception ex)
         {
-            Log.Error($"[PaintUnlocked] UnloadWorldPrefix failed: {ex.Message}");
+            KLog.Error($"[PaintUnlocked] UnloadWorldPrefix failed: {ex.Message}");
         }
     }
 }
