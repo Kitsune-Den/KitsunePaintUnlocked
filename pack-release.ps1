@@ -58,6 +58,16 @@ foreach ($m in $mods) {
   }
 }
 
+# The main menu warning has its texts in Config\: V3.x reads only the .csv, V2.6
+# only the .txt. Without them the game shows the warning in English to everyone.
+foreach ($f in 'Localization.csv','Localization.txt') {
+  $staged = Join-Path $staging "0_PaintUnlocked\Config\$f"
+  if (-not (Test-Path $staged)) { throw "Missing 0_PaintUnlocked/Config/$f - copy the repo's Config folder into staging" }
+  if ((Get-FileHash $staged).Hash -ne (Get-FileHash (Join-Path $root "Config\$f")).Hash) {
+    throw "0_PaintUnlocked/Config/$f differs from the repo's Config/$f"
+  }
+}
+
 # Both mods are versioned together (see README "Versioning"). A mismatch here
 # ships a fork whose in-game version line lies about which PaintUnlocked it
 # pairs with, which is exactly what the INCOMPATIBLE-OCB diagnostic reads back
