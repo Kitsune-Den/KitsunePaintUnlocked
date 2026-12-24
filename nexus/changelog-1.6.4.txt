@@ -1,0 +1,7 @@
+PaintUnlocked 1.6.4: Nexus file changelog (paste into the version's changelog box)
+
+- New warning on the main menu when the wrong OcbCustomTextures is installed. It names the folder or file to delete, before you open a world. In all 13 game languages.
+- PaintUnlocked only works with the OcbCustomTextures from its own download. With the original 0.8.0, worlds don't open on game V3.2 and newer. With the original 1.0.0, worlds open but your custom paints show up as wrong paints. Putting the right one back restores them, except on blocks you painted in the meantime.
+- The log messages and the FAQ now say this correctly. They used to say the game would still load.
+- OcbCustomTextures fork is now 0.8.1.10604 (0.8.0.10604 for V2.6). Only the version number changed.
+- Works on V2.6 and V3.0 to V3.5. Paint ids and saved worlds are not touched.
