@@ -125,8 +125,8 @@ OcbCustomTextures you already had in place -- install **both** per-mod zips.
 
 Since v1.4.2 this no longer aborts mod load: PaintUnlocked logs an
 `INCOMPATIBLE OcbCustomTextures` block naming the folder it found, and the rest
-of the mod still installs. Custom paints above 255 stay unavailable until OCB
-is updated.
+of the mod still installs. Custom paints will not work, and worlds may not
+load, until OCB is updated. The main menu shows the same warning.
 
 ### `Loading and parsing 'painting.xml' failed` / `Index was outside the bounds of the array`
 
@@ -143,9 +143,17 @@ the `OcbCustomTextures` folder from this release. See the
 
 PaintUnlocked checks for this at startup. It logs
 `NON-FORKED OcbCustomTextures DETECTED` (or `MORE THAN ONE OcbCustomTextures
-INSTALLED`) followed by the path of every copy it found. On stock OCB it skips
-its OCB patches, so the game loads with custom paints capped at 255 instead of
-failing on painting.xml.
+INSTALLED`) followed by the path of every copy it found, and shows a warning on
+the main menu. **Don't open a world until it is gone:**
+
+| Original OCB | What happens with PaintUnlocked |
+|---|---|
+| 0.8.0 and older, game V3.2 and newer | The world never opens. |
+| 1.0.0 and newer | The world opens, but every custom paint placed with PaintUnlocked shows up as a wrong vanilla paint. |
+
+With 1.0.0, putting the fork back brings your paints back, except on blocks you
+painted in the meantime. Those need repainting. OCB 1.0.0 also goes past 255
+paints, but it stores them in a different way, so the two can't share a world.
 
 ## Known limitations
 
@@ -176,6 +184,10 @@ dotnet build PaintUnlocked.csproj -c Release
 ```
 
 Output: `bin/Release/net48/PaintUnlocked.dll`
+
+The mod folder is that DLL, `ModInfo.xml` and the `Config` folder. `Config` holds the
+main menu warning's texts, as `Localization.csv` for V3.x and an identical
+`Localization.txt` for V2.6. Edit them in `tools/loc/build-localization.py` and run it.
 
 ## Versioning
 

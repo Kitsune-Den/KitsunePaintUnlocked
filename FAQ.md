@@ -36,7 +36,17 @@ Newer PaintUnlocked versions check for all of this when the game starts. Look in
 [PaintUnlocked] Stock OCB in use: <the folder to delete>
 ```
 
-or `MORE THAN ONE OcbCustomTextures INSTALLED`. The lines after it name every copy it found. When it detects stock OCB, PaintUnlocked stays out of OCB's way so the game still loads instead of crashing. Custom paints then stay capped at 255 until the extra copy is gone.
+or `MORE THAN ONE OcbCustomTextures INSTALLED`. The lines after it name every copy it found. The main menu shows a warning too. Don't open your world until the extra copy is gone.
+
+---
+
+## "Can I use the original OcbCustomTextures 1.0.0 instead?"
+
+No. The original OcbCustomTextures can go past 255 paints by itself since 1.0.0, but it stores them in a different way than PaintUnlocked. With both installed, your world opens and every custom paint you placed with PaintUnlocked shows up as a wrong vanilla paint.
+
+**Already opened your world that way?** Your paints are not lost. Quit, delete the original OcbCustomTextures, and put the one from the PaintUnlocked zip back. Everything returns except the blocks you painted in the meantime, which you have to repaint.
+
+The original 0.8.0 and older don't work either: on game V3.2 and newer the world never opens.
 
 ---
 

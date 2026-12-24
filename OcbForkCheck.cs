@@ -31,8 +31,8 @@ public static class OcbForkCheck
     // would just spam the log with the same line.
     private static bool _done = false;
 
-    private const string OcbAssemblyName = "CustomTextures";
-    private const string OcbModName = "OcbCustomTextures";
+    internal const string OcbAssemblyName = "CustomTextures";
+    internal const string OcbModName = "OcbCustomTextures";
 
     /// <summary>
     /// Mod-load-time check that the CustomTextures.dll PaintUnlocked binds to is
@@ -49,8 +49,17 @@ public static class OcbForkCheck
     /// name ... ignoring"), or sits in a differently named folder and loads
     /// a second CustomTextures.dll side by side.
     ///
-    /// Skipping the floor on stock OCB turns the crash into a working game
-    /// with custom paints capped at 255, plus an error that names the folder.
+    /// Skipping the floor avoids that one crash and leaves room for an error that
+    /// names the folder. It does not make the original OCB usable (tested on
+    /// V3.5 with 1.6.3):
+    ///   - 0.8.0 and older call a DynamicProperties.Add overload that V3.2 and
+    ///     newer don't have, so the world never opens.
+    ///   - 1.0.0 (2026-12-23) raises the limit itself and keeps the high bits of
+    ///     a paint ID in its own chunk data. The world opens, but every custom
+    ///     paint placed with PaintUnlocked reads back as a wrong vanilla paint,
+    ///     and paint placed in that session is wrong once the fork is back.
+    ///     It also renamed OpaqueTextures, so the bound assembly is null.
+    ///
     /// All mods' assemblies are loaded before any InitMod runs, so everything
     /// this inspects is already in place.
     /// </summary>
@@ -58,12 +67,14 @@ public static class OcbForkCheck
     {
         try
         {
-            var bound = OcbIntegration.TryGetBoundOcbAssembly();
-            if (bound == null) return true; // OCB missing: TryRegister reports that
-
             var copies = new System.Collections.Generic.List<System.Reflection.Assembly>();
             foreach (var asm in System.AppDomain.CurrentDomain.GetAssemblies())
                 if (asm.GetName().Name == OcbAssemblyName) copies.Add(asm);
+
+            // Null when OCB is missing, and also when the copy PaintUnlocked binds
+            // to has no OpaqueTextures, which is the original from 1.0.0 on.
+            var bound = OcbIntegration.TryGetBoundOcbAssembly() ?? copies.Find(c => !IsFork(c));
+            if (bound == null) return true; // missing or unusable: TryRegister reports that
 
             var ignored = new System.Collections.Generic.List<string>();
             foreach (var mod in ModManager.GetFailedMods(Mod.EModLoadState.DuplicateModName))
@@ -81,10 +92,23 @@ public static class OcbForkCheck
             {
                 KLog.Error("[PaintUnlocked] NON-FORKED OcbCustomTextures DETECTED");
                 KLog.Error("[PaintUnlocked]");
-                KLog.Error("[PaintUnlocked] You're using a non-forked OcbCustomTextures. PaintUnlocked");
-                KLog.Error("[PaintUnlocked] needs the OCB fork that ships in its own zip; the stock");
-                KLog.Error("[PaintUnlocked] one crashes painting.xml with 'Index was outside the");
-                KLog.Error("[PaintUnlocked] bounds of the array' as soon as custom paints load.");
+                KLog.Error("[PaintUnlocked] You're using the original OcbCustomTextures. PaintUnlocked");
+                KLog.Error("[PaintUnlocked] needs the OCB fork that ships in its own zip. The two");
+                KLog.Error("[PaintUnlocked] cannot be mixed.");
+                KLog.Error("[PaintUnlocked]");
+                if (HasOwnExtendedPaints(bound))
+                {
+                    KLog.Error("[PaintUnlocked] This one (1.0.0 or newer) stores paints its own way. If a");
+                    KLog.Error("[PaintUnlocked] world opens, custom paints placed with PaintUnlocked show up");
+                    KLog.Error("[PaintUnlocked] as WRONG PAINTS. They come back when the fork is back, except");
+                    KLog.Error("[PaintUnlocked] on blocks painted in the meantime. Don't paint until then.");
+                }
+                else
+                {
+                    KLog.Error("[PaintUnlocked] This one (0.8.0 or older) cannot load a world on game V3.2");
+                    KLog.Error("[PaintUnlocked] and newer. On older game versions custom paints stay capped");
+                    KLog.Error("[PaintUnlocked] at 255.");
+                }
                 KLog.Error("[PaintUnlocked]");
                 KLog.Error($"[PaintUnlocked] Stock OCB in use: {Describe(bound)}");
             }
@@ -114,11 +138,14 @@ public static class OcbForkCheck
             if (!boundIsFork)
             {
                 KLog.Error("[PaintUnlocked]");
-                KLog.Error("[PaintUnlocked] Until then PaintUnlocked leaves stock OCB alone so the");
-                KLog.Error("[PaintUnlocked] game still loads, but custom paints stay capped at 255");
-                KLog.Error("[PaintUnlocked] and paint ID sync is off.");
+                KLog.Error("[PaintUnlocked] Don't open your worlds until that is done. Paint ID sync is");
+                KLog.Error("[PaintUnlocked] off for this session.");
             }
             KLog.Error("[PaintUnlocked] ================================================");
+
+            // Copies the game itself ignored do no harm, so they only get the log.
+            var wrong = copies.FindAll(c => boundIsFork ? c != bound : !IsFork(c));
+            OcbWarningPopup.Request(wrong);
 
             _done = true; // Verify's list-length check would only repeat this
             return boundIsFork;
@@ -145,6 +172,16 @@ public static class OcbForkCheck
         if (opaque == null) return false;
         return opaque.GetNestedType("BlockTextureDataInitPatch", any) != null
             || opaque.GetMethod("EarlyResizeBlockTextureList", any) != null;
+    }
+
+    /// <summary>
+    /// The original OCB from 1.0.0 on, which goes past 255 paints by itself and
+    /// calls the class PaintTextures.
+    /// </summary>
+    private static bool HasOwnExtendedPaints(System.Reflection.Assembly asm)
+    {
+        return asm.GetType("PaintTextures", false) != null
+            && asm.GetType("OpaqueTextures", false) == null;
     }
 
     private static string Describe(System.Reflection.Assembly asm)
@@ -289,10 +326,12 @@ public static class OcbForkCheck
             KLog.Error("[PaintUnlocked] Vortex users: install BOTH per-mod zips, not just");
             KLog.Error("[PaintUnlocked] 0_PaintUnlocked-X.Y.Z.zip.");
             KLog.Error("[PaintUnlocked]");
-            KLog.Error("[PaintUnlocked] The rest of PaintUnlocked is still active, but custom");
-            KLog.Error("[PaintUnlocked] paints above 255 will not work until OCB is updated.");
+            KLog.Error("[PaintUnlocked] Until that is done custom paints will not work, and worlds");
+            KLog.Error("[PaintUnlocked] may not load.");
             KLog.Error($"[PaintUnlocked] Underlying error: {chain}");
             KLog.Error("[PaintUnlocked] ================================================");
+
+            if (ocbAssembly != null) OcbWarningPopup.Request(new[] { ocbAssembly });
         }
         catch (System.Exception inner)
         {
